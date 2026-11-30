@@ -1,4 +1,4 @@
-FROM redis:8.10-trixie
+FROM redis:8.10.3-trixie
 
 ARG TZ=Asia/Shanghai
 
