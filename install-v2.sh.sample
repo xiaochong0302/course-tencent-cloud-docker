@@ -272,6 +272,14 @@ clone_projects() {
     cd "${base_dir}" && git pull --no-rebase
   fi
 
+  CRON_FILE="${base_dir}/php/cron.d/ctc"
+
+  #修正cron配置文件权限，应对debian13的umask=0002变更
+  if [ -f "${CRON_FILE}" ]; then
+    chown root:root "${CRON_FILE}"
+    chmod 644 "${CRON_FILE}"
+  fi
+
   normal_print "------ git clone ctc-v2 ------"
 
   #克隆ctc-v2项目
